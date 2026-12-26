@@ -18,15 +18,14 @@ PRODUCTS = [
     ("Rayhaan Elixir", 85),
 ]
 
-SHOPS = [
-    ("Notino", "https://www.notino.pl/search.asp?exps={}"),
-    ("Brasty", "https://www.brasty.pl/szukaj/?q={}"),
-    ("eZebra", "https://www.ezebra.pl/szukaj?controller=search&s={}"),
+SKLEPY = [
     ("Makeup.pl", "https://makeup.pl/search/?q={}"),
-    ("Drogerie Natura", "https://www.drogerienatura.pl/szukaj?query={}"),
-    ("Hebe", "https://www.hebe.pl/search?q={}"),
-    ("Douglas", "https://www.douglas.pl/pl/search?query={}"),
-    ("Sephora", "https://www.sephora.pl/search?q={}"),
+    ("Ceneo", "https://www.ceneo.pl/;szukaj-{}"),
+    ("Rossmann", "https://www.rossmann.pl/szukaj?query={}"),
+    ("Empik", "https://www.empik.com/szukaj/produkt?q={}"),
+    ("Perfumeria", "https://perfumeria.pl/search?query={}"),
+    ("SuperPharm", "https://www.superpharm.pl/catalogsearch/result/?q={}"),
+    ("DOZ", "https://www.doz.pl/szukaj?query={}"),
 ]
 
 def telegram(text):
