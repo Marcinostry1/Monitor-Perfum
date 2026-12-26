@@ -40,10 +40,13 @@ def ceny(url, nazwa):
     znalezione = []
     for m in re.finditer(r"(\d{2,3})[,.](\d{2})\s*zł", html):
         kontekst = html[max(0, m.start()-600):m.end()+100].lower()
+                dobre = ["100 ml", "100ml", "105 ml", "105ml", "90 ml", "85 ml", "75 ml"]
         if any(z in kontekst for z in zle):
             continue
+        if not any(d in kontekst for d in dobre):
+            continue
         cena = float(m.group(1) + "." + m.group(2))
-        if 35 <= cena <= 250:
+        if 45 <= cena <= 250:
             znalezione.append(cena)
     return min(znalezione) if znalezione else None
 alerty = []
