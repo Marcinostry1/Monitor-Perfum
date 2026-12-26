@@ -1,7 +1,7 @@
 import os, re, urllib.request, urllib.parse
 
-TOKEN = "".join(os.environ["TELEGRAM_TOKEN"].split())
-CHAT_ID = "".join(os.environ["TELEGRAM_CHAT_ID"].split())
+TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
+CHAT = os.environ["TELEGRAM_CHAT_ID"].strip()
 
 PRODUCTS = [
     ("Afnan 9PM", 110),
