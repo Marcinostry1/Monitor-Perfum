@@ -17,9 +17,12 @@ PRODUCTS = [
     ("Rayhaan Crimson", 85),
     ("Rayhaan Elixir", 85),
 ]
-
 SHOPS = [
     ("Makeup.pl", "https://makeup.pl/search/?q={}"),
+    ("Hebe", "https://www.hebe.pl/search?q={}"),
+    ("Notino", "https://www.notino.pl/search/?q={}"),
+    ("Douglas", "https://www.douglas.pl/pl/search?query={}"),
+    ("eZebra", "https://ezebra.pl/szukaj?controller=search&s={}"),
 ]
 
 def telegram(text):
