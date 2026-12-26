@@ -1,10 +1,9 @@
 import os, json, re, urllib.request
 
-TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
-CHAT = os.environ["TELEGRAM_CHAT_ID"].strip()
-
+TOKEN = "".join(os.environ["TELEGRAM_TOKEN"].split())
+CHAT_ID = "".join(os.environ["TELEGRAM_CHAT_ID"].split())
 def send(text):
-    data = json.dumps({"chat_id": CHAT, "text": text}).encode()
+    data = json.dumps({"chat_id": CHAT_ID, "text": text}).encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         data=data, headers={"Content-Type": "application/json"})
