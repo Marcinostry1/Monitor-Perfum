@@ -20,12 +20,6 @@ PRODUCTS = [
 
 SHOPS = [
     ("Makeup.pl", "https://makeup.pl/search/?q={}"),
-    ("Ceneo", "https://www.ceneo.pl/;szukaj-{}"),
-    ("Rossmann", "https://www.rossmann.pl/szukaj?query={}"),
-    ("Empik", "https://www.empik.com/szukaj/produkt?q={}"),
-    ("Perfumeria", "https://perfumeria.pl/search?query={}"),
-    ("SuperPharm", "https://www.superpharm.pl/catalogsearch/result/?q={}"),
-    ("DOZ", "https://www.doz.pl/szukaj?query={}"),
 ]
 
 def telegram(text):
@@ -44,7 +38,7 @@ def ceny(url, nazwa):
             continue
         if not any(d in kontekst for d in dobre):
             continue
-        if nazwa.lower().split()[-1] not in kontekst:
+        if not all(w in kontekst for w in nazwa.lower().split() if len(w) > 2):
             continue
         cena = float(m.group(1) + "." + m.group(2))
         if 45 <= cena <= 250:
