@@ -4,18 +4,18 @@ TOKEN = "".join(os.environ["TELEGRAM_TOKEN"].split())
 CHAT = "".join(os.environ["TELEGRAM_CHAT_ID"].split())
 
 PRODUCTS = [
-    ("Afnan 9PM", 110),
-    ("Afnan 9PM Rebel", 110),
-    ("Lattafa His Confession", 90),
-    ("Lattafa Asad", 85),
-    ("Lattafa Yara", 80),
-    ("Lattafa Khamrah", 95),
-    ("Armaf Club de Nuit Intense Man", 110),
-    ("Ard Al Zaafaran Jazab Gold", 70),
-    ("Ard Al Zaafaran Dirham", 70),
-    ("Layali Caramel Essence", 70),
-    ("Rayhaan Crimson", 120),
-    ("Rayhaan Elixir", 120),
+    ("Afnan 9PM", 85),
+    ("Afnan 9PM Rebel", 85),
+    ("Lattafa His Confession", 65),
+    ("Lattafa Asad", 55),
+    ("Lattafa Yara", 40),
+    ("Lattafa Khamrah", 70),
+    ("Armaf Club de Nuit Intense Man", 75),
+    ("Ard Al Zaafaran Jazab Gold", 45),
+    ("Ard Al Zaafaran Dirham", 40),
+    ("Layali Caramel Essence", 45),
+    ("Rayhaan Crimson", 85),
+    ("Rayhaan Elixir", 85),
 ]
 
 SHOPS = [
