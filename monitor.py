@@ -43,11 +43,13 @@ def ceny(url, nazwa):
         dobre = ["100 ml", "100ml", "105 ml", "105ml", "90 ml", "85 ml", "75 ml"]
         if any(z in kontekst for z in zle):
             continue
-        if not any(d in kontekst for d in dobre):
-            continue
-        cena = float(m.group(1) + "." + m.group(2))
+46      if not any(d in kontekst for d in dobre):
+47            continue
+48      if nazwa.lower().split()[-1] not in kontekst:
+49            continue
+50        cena = float(m.group(1) + "." + m.group(2))
         if 45 <= cena <= 250:
-            znalezione.append(cena)
+            znalezione.append(cena) 
     return min(znalezione) if znalezione else None
 alerty = []
 
