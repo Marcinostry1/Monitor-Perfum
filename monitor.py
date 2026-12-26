@@ -18,7 +18,7 @@ PRODUCTS = [
     ("Rayhaan Elixir", 85),
 ]
 
-SKLEPY = [
+SHOPS = [
     ("Makeup.pl", "https://makeup.pl/search/?q={}"),
     ("Ceneo", "https://www.ceneo.pl/;szukaj-{}"),
     ("Rossmann", "https://www.rossmann.pl/szukaj?query={}"),
