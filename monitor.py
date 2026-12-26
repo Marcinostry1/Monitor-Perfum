@@ -40,7 +40,7 @@ def ceny(url, nazwa):
     znalezione = []
     for m in re.finditer(r"(\d{2,3})[,.](\d{2})\s*zł", html):
         kontekst = html[max(0, m.start()-600):m.end()+100].lower()
-                dobre = ["100 ml", "100ml", "105 ml", "105ml", "90 ml", "85 ml", "75 ml"]
+        dobre = ["100 ml", "100ml", "105 ml", "105ml", "90 ml", "85 ml", "75 ml"]
         if any(z in kontekst for z in zle):
             continue
         if not any(d in kontekst for d in dobre):
