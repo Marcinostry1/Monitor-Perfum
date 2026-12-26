@@ -1,7 +1,7 @@
 import os, json, re, urllib.request
 
-TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT = os.environ["TELEGRAM_CHAT_ID"]
+TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
+CHAT = os.environ["TELEGRAM_CHAT_ID"].strip()
 
 def send(text):
     data = json.dumps({"chat_id": CHAT, "text": text}).encode()
