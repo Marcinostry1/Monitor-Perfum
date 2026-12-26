@@ -34,7 +34,7 @@ def telegram(text):
     urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=20)
 
 def ceny(url, nazwa):
-    req = urllib.request.Request(url, headers={"User-Agent": Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"})
     html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
     zle = ["mini", "woman", "spray", "probka", "próbka", "tester", "10 ml", "10ml", "30 ml", "30ml", "body mist", "odlewka"]
     znalezione = []
