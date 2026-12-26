@@ -33,23 +33,26 @@ def telegram(text):
     data = urllib.parse.urlencode({"chat_id": CHAT, "text": text}).encode()
     urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=20)
 
-def ceny(url):
+def ceny(url, nazwa):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+    zle = ["mini", "woman", "spray", "probka", "próbka", "tester", "10 ml", "10ml", "30 ml", "30ml", "body mist", "odlewka"]
     znalezione = []
-    for m in re.findall(r"(\d{2,3})[,.](\d{2})\s*zł", html):
-        cena = float(m[0] + "." + m[1])
-        if 45 <= cena <= 250:
+    for m in re.finditer(r"(\d{2,3})[,.](\d{2})\s*zł", html):
+        kontekst = html[max(0, m.start()-600):m.end()+100].lower()
+        if any(z in kontekst for z in zle):
+            continue
+        cena = float(m.group(1) + "." + m.group(2))
+        if 35 <= cena <= 250:
             znalezione.append(cena)
     return min(znalezione) if znalezione else None
-
 alerty = []
 
 for nazwa, prog in PRODUCTS:
     for sklep, wzor in SHOPS:
         url = wzor.format(urllib.parse.quote_plus(nazwa))
         try:
-            cena = ceny(url)
+            cena = ceny(url,nazwa)
         except Exception as e:
             print(nazwa, sklep, "blad", e)
             continue
